@@ -220,7 +220,7 @@ header .t .sub{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:0
       <div class="lg"><b>9월 28일 · 방향 전환</b><ul><li>자문을 받고 낱말 고르는 방법을 바꿨어요. 말뭉치에서 자주 나오는 낱말은 대개 이미 아는 낱말이라, 검증된 교육용 어휘 목록 여러 개의 교집합을 쓰기로 했어요.</li><li>패들렛으로 학생 제보 창구를 열었어요. “멈칫하게 만든 단어 하나를 써 주세요”라고 묻고, 로그인 없이 낱말 하나만 올리게 했어요.</li></ul></div>
       <div class="lg"><b>9월 · 시작</b><ul><li>‘하루 한 낱말’ 어휘력 일력을 만들기로 했어요.</li><li>국립국어원 모두의 말뭉치(신문·일상 대화)를 받아 낱말이 얼마나 자주 나오는지 세어 봤어요. 두 번 집계해 봤지만 정치·시사 낱말로 치우치고, 빈도만으로는 어려운 낱말을 가를 수 없었어요.</li></ul></div>
     </section>
-    <section><h3>버전</h3><p>시험판 · 2026년 11월</p></section>
+    <section><h3>버전</h3><p>시험판 · 11월</p></section>
   </div>
 </section>
 </div>
@@ -333,7 +333,7 @@ function calOpen(){calY=cur.getFullYear();calM=cur.getMonth();calRender();$('cal
 function calClose(){$('cal-back').hidden=true}
 const calIsOpen=()=>!$('cal-back').hidden;
 function calRender(){
-  $('cal-title').textContent=calY+'년 '+MON[calM];
+  $('cal-title').textContent=MON[calM];
   let h='';['일','월','화','수','목','금','토'].forEach((d,i)=>h+='<div class="wk'+(i===0?' su':'')+'">'+d+'</div>');
   const first=new Date(calY,calM,1).getDay(),n=new Date(calY,calM+1,0).getDate();
   for(let i=0;i<first;i++)h+='<div></div>';
