@@ -52,17 +52,85 @@ nav.bar button.on{color:var(--ink)}
 nav.bar button#like.on{color:var(--red)}
 nav.bar button:active{transform:scale(.92)}
 /* 스크랩 면 */
-.gm{margin:18px 20px 24px;background:#faf8f3;border:1.5px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:28px 22px 22px;text-align:center}
-.gm-ic{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#faf8f3}
-.gm-ic svg{width:38px;height:38px}
-.gm-t{font-size:23px;font-weight:800;letter-spacing:-.02em}
-.gm-p{margin:10px 0 18px;color:var(--mute);line-height:1.6}
-.gm-i{display:grid;gap:0;margin:0 0 22px;border-top:1px solid var(--ink)}
-.gm-i div{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #d9d5cc}
-.gm-i dt{color:var(--mute)}.gm-i dd{margin:0;font-weight:700}
-.gm-go{width:100%;height:52px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700}
-.gm-go:disabled{background:#bdbcb8;color:#f3f1ec}
-.gm-s{margin:12px 0 0;font-size:14px;color:var(--mute)}
+@font-face{font-family:'Galmuri11';src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Galmuri11';font-weight:700;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2) format('woff2');font-display:swap}
+.gx{margin:14px 16px 24px;background:#1c1a24;color:#f3eedf;border:3px solid #111;border-radius:14px;box-shadow:0 0 0 3px #3a3646 inset,5px 5px 0 #111;padding:18px 16px 20px;font-family:'Galmuri11',ui-monospace,monospace;font-size:15px;line-height:1.6;letter-spacing:0;position:relative;overflow:hidden}
+.gx::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.gx button{font-family:inherit;letter-spacing:0}
+.gx u{text-decoration:none;color:#ffd34d;border-bottom:2px solid #ffd34d;font-weight:700}
+.gb{display:inline-block;width:3.2em;height:1.15em;vertical-align:-.2em;border:2px dashed #8d88a0;margin:0 2px}
+.g-title{text-align:center;margin:6px 0 4px}
+.g-title small{display:block;color:#ffd34d;font-size:12px;letter-spacing:.2em}
+.g-title b{display:block;font-size:26px;line-height:1.3;margin-top:4px;text-shadow:3px 3px 0 #5b4fd1}
+.g-march{display:flex;justify-content:center;gap:6px;margin:14px 0 6px}
+.g-march span{animation:gHop 1s steps(2) infinite}
+@keyframes gHop{50%{transform:translateY(-4px)}}
+.gs{image-rendering:pixelated;display:block}
+.g-blink{text-align:center;color:#ffd34d;margin:6px 0 16px;animation:gBlink 1.1s steps(1) infinite}
+@keyframes gBlink{50%{opacity:0}}
+.g-mode{display:block;width:100%;text-align:left;background:#2b2838;color:#f3eedf;border:3px solid #f3eedf;border-radius:4px;box-shadow:4px 4px 0 #000;padding:12px 14px;margin:0 0 14px}
+.g-mode:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.g-mode b{display:block;font-size:18px}
+.g-mode b::before{content:'▶ ';color:#ffd34d}
+.g-mode span{display:block;font-size:13px;color:#b9b4c8;margin-top:2px}
+.g-mode em{display:block;font-style:normal;font-size:12px;color:#7fe0a0;margin-top:4px}
+.g-mode em:empty{display:none}
+.g-mode em::before{content:'지난 기록 · '}
+.g-note{font-size:12px;color:#8d88a0;text-align:center;margin:4px 0 0}
+.g-hud{display:flex;justify-content:space-between;font-size:13px;color:#b9b4c8}
+.g-lv{color:#ffd34d}
+.g-bar{display:flex;gap:3px;margin:8px 0 14px}
+.g-bar i{flex:1;height:8px;background:#3a3646}
+.g-bar i.d{background:#7fe0a0}.g-bar i.c{background:#ffd34d}
+.g-q{font-weight:700;font-size:16px;margin-bottom:10px}
+.g-p{background:#f3eedf;color:#1c1a24;border-radius:3px;padding:12px 13px;margin:0 0 14px;box-shadow:3px 3px 0 #000}
+.g-p u{color:#1c1a24;border-color:#c8102e;background:#ffe27a}
+.g-p .gb{border-color:#6f6c66}
+.g-c button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#2b2838;color:#f3eedf;border:2px solid #4a4560;border-radius:3px;padding:10px 12px;margin:0 0 8px;font-size:15px;line-height:1.5}
+.g-c button b{flex:none;width:22px;height:22px;display:grid;place-items:center;background:#f3eedf;color:#1c1a24;font-size:13px;margin-top:1px}
+@media (hover:hover){.g-c button:hover{border-color:#ffd34d}}
+.g-c button:focus-visible{border-color:#ffd34d;outline:none}
+.g-c button.sel{border-color:#ffd34d;background:#3d3850}
+.g-c button.ok{border-color:#7fe0a0;background:#21402e}.g-c button.ok b{background:#7fe0a0}
+.g-c button.ng{border-color:#ff6b6b;background:#4a2228}.g-c button.ng b{background:#ff6b6b}
+.g-fb:empty{display:none}
+.g-fb{margin-top:10px}
+.g-fb p{font-size:14px;color:#d7d2e4;margin:8px 0 12px}
+.g-stamp{display:inline-block;font-size:22px;font-weight:700;padding:2px 10px;border:3px solid;transform:rotate(-3deg);animation:gPop .25s steps(3)}
+.g-stamp.ok{color:#7fe0a0}.g-stamp.ng{color:#ff6b6b}
+@keyframes gPop{0%{transform:scale(1.6) rotate(-3deg)}100%{transform:scale(1) rotate(-3deg)}}
+.g-next,.g-sub{width:100%;height:50px;border:3px solid #111;border-radius:4px;background:#ffd34d;color:#1c1a24;font-size:16px;font-weight:700;box-shadow:4px 4px 0 #000}
+.g-next:active,.g-sub:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.g-sub{background:#f3eedf}
+.g-nav{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:12px;color:#8d88a0}
+.g-nav button{background:none;border:2px solid #4a4560;color:#f3eedf;padding:6px 10px;border-radius:3px}
+.g-nav button:disabled{opacity:.3}
+.g-drum{text-align:center;font-size:19px;padding:70px 0}
+.g-dots i{font-style:normal;animation:gBlink .9s steps(1) infinite}
+.g-dots i:nth-child(2){animation-delay:.3s}.g-dots i:nth-child(3){animation-delay:.6s}
+.g-res{text-align:left}
+.g-ask{text-align:center;color:#b9b4c8;font-size:14px}
+.g-hero{display:flex;justify-content:center;margin:12px 0 6px;animation:gHop 1.2s steps(2) infinite}
+.g-stage{text-align:center;color:#ffd34d;font-size:14px;letter-spacing:.15em}
+.g-name{text-align:center;font-size:22px;font-weight:700;line-height:1.35;margin:2px 0 6px;text-shadow:2px 2px 0 #5b4fd1}
+.g-idx{text-align:center;font-size:13px;color:#b9b4c8}.g-idx b{color:#7fe0a0;font-size:16px}
+.g-score{text-align:center;margin:10px auto 14px;padding:8px;border:2px dashed #4a4560;font-size:15px}
+.g-score b{color:#ffd34d;font-size:20px}.g-score small{display:block;font-size:12px;color:#b9b4c8}
+.g-res blockquote{margin:0 0 10px;padding:10px 12px;background:#2b2838;border-left:4px solid #ffd34d;font-weight:700}
+.g-res p{margin:0 0 10px;font-size:14px;color:#e4dff0}
+.g-res h4{margin:16px 0 6px;font-size:14px;color:#ffd34d}
+.g-res ul{margin:0;padding-left:18px;font-size:14px;color:#e4dff0}
+.g-res li{margin-bottom:4px}
+.g-pair{list-style:none;padding-left:0!important}.g-pair b{color:#7fe0a0;margin-right:4px}
+.g-tip{margin:16px 0 8px;padding:10px 12px;background:#f3eedf;color:#1c1a24;font-size:14px;box-shadow:3px 3px 0 #000}
+.g-word{font-size:13px;color:#b9b4c8}.g-word b{color:#f3eedf;margin-right:4px}
+.g-btns{display:grid;gap:10px;margin:20px 0 6px}
+.g-wrong{margin-top:16px;border-top:2px dashed #4a4560;padding-top:10px}
+.g-wrong summary{cursor:pointer;color:#ffd34d;font-weight:700}
+.g-w{margin:12px 0;padding:0 0 10px;border-bottom:1px solid #3a3646;font-size:14px}
+.g-wq{font-weight:700;margin-bottom:6px}
+.g-wa{margin:4px 0 6px}.g-wa b{color:#7fe0a0}.g-wa s{color:#ff9b9b}
+.g-perfect{text-align:center;color:#7fe0a0!important;margin-top:14px!important}
 .sh{display:flex;align-items:center;gap:10px;padding:10px 20px 0}
 .sh button{background:none;border:0;font:inherit;font-size:22px;width:36px;height:36px}
 .sh h2{font-size:20px}
@@ -211,16 +279,18 @@ header .t .sub{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:0
 </section>
 <section class="view" id="v-game">
   <div class="sh"><button id="back4" aria-label="뒤로">←</button><h2>어휘력 진단</h2></div>
-  <div class="gm" id="gm-intro">
-    <div class="gm-ic"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.4 16H9.6l-2.1 2.3A2.6 2.6 0 0 1 3 17.1l-.9-4.6A5 5 0 0 1 7 6.5zM6.6 9.4v1.7H4.9v1.8h1.7v1.7h1.8v-1.7h1.7v-1.8H8.4V9.4zM15.6 10.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0zM17.9 13.4a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0z"/></svg></div>
-    <div class="gm-t">낱말 실력 진단 게임</div>
-    <p class="gm-p">문제를 풀면서 지금 내 어휘력이<br>어느 정도인지 확인해 보세요.</p>
-    <dl class="gm-i"><div><dt>문항</dt><dd id="gm-n">준비 중</dd></div><div><dt>방식</dt><dd>한 문제씩 풀기</dd></div><div><dt>결과</dt><dd>내 어휘력 단계</dd></div></dl>
-    <button class="gm-go" id="gm-start" disabled>시작하기</button>
-    <p class="gm-s" id="gm-msg">문항을 준비하고 있어요. 곧 열려요!</p>
+  <div class="gx">
+    <div id="gm-intro">
+      <div class="g-title"><small>VOCA QUEST</small><b>낱말 실력<br>진단 게임</b></div>
+      <div class="g-march" id="gm-march"></div>
+      <div class="g-blink">- 모드를 고르세요 -</div>
+      <button class="g-mode" id="gm-quick"><b>빠른 진단</b><span>6문제 · 약 2분 · 풀 때마다 바로 정답 확인</span><em id="gm-rq"></em></button>
+      <button class="g-mode" id="gm-full"><b>정밀 진단</b><span>20문제 · 약 10분 · 다 풀고 한꺼번에 채점</span><em id="gm-rf"></em></button>
+      <p class="g-note">결과는 이 기기에만 저장돼요</p>
+    </div>
+    <div id="gm-play" hidden></div>
+    <div id="gm-result" hidden></div>
   </div>
-  <div class="gm" id="gm-play" hidden></div>
-  <div class="gm" id="gm-result" hidden></div>
 </section>
 <section class="view" id="v-more">
   <div class="sh"><button id="back2" aria-label="뒤로">←</button><h2>더보기</h2></div>
@@ -343,7 +413,7 @@ function renderScrap(){
 }
 function show(v){$('v-day').classList.toggle('on',v==='day');$('v-scrap').classList.toggle('on',v==='scrap');$('v-more').classList.toggle('on',v==='more');$('v-all').classList.toggle('on',v==='all');$('v-game').classList.toggle('on',v==='game');$('more-btn').style.visibility=v==='day'?'visible':'hidden';$('cal-btn').style.visibility=v==='day'?'visible':'hidden';if(v==='scrap')renderScrap();else if(v==='all')renderAll();else renderDay();if(v!=='all')scrollTo(0,0)}
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('like').onclick=toggleLike;$('list').onclick=()=>show('scrap');$('back').onclick=()=>show('day');$('back2').onclick=()=>show('day');$('back3').onclick=()=>show('day');$('game').onclick=()=>show('game');$('back4').onclick=()=>show('day');$('more-btn').onclick=()=>show('more');
+$('like').onclick=toggleLike;$('list').onclick=()=>show('scrap');$('back').onclick=()=>show('day');$('back2').onclick=()=>show('day');$('back3').onclick=()=>show('day');$('game').onclick=()=>{show('game');gIntro()};$('back4').onclick=()=>show('day');$('more-btn').onclick=()=>show('more');
 $('today').onclick=()=>{cur=new Date(realToday);expanded=false;renderDay()};
 $('share').onclick=async()=>{
   const w=CAL[keyOf(cur)];const t='오늘의 낱말 「'+w.word+'」 — '+w.senses[0].def;
@@ -410,9 +480,209 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowRight'){go(1);e.preventDefault()}
 });
 
-// ── 어휘력 진단 게임: 문항(QUIZ)이 들어오면 시작 버튼이 열림 ──
-const QUIZ=[];
-(function(){if(QUIZ.length){$('gm-n').textContent=QUIZ.length+'문항';$('gm-start').disabled=false;$('gm-msg').textContent=''}})();
+// t: 1=하 2=중 3=상, a: 정답 번호(1~5, 원문 기준), g: 같이 나오면 답이 새는 묶음
+const QZ={A:[
+{n:1,t:1,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'그에게 지각은 (  )라서 이제는 아무도 놀라지 않는다.',c:['다반사','문외한','미증유','불세출','분수령'],a:1,x:'다반사(茶飯事): 차를 마시고 밥을 먹는 일처럼 예사로운 일. 미증유는 ‘지금까지 한 번도 없던 일’로 반대 뜻에 가깝다.'},
+{n:2,t:1,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'신제품 출시 첫날, 매장 앞은 새벽부터 줄을 선 사람들로 (  )을 이루었다.',c:['복마전','장사진','등용문','사상누각','아성'],a:2,x:'장사진(長蛇陣): 많은 사람이 줄을 지어 길게 늘어선 모양. 복마전은 비리의 소굴, 등용문은 출세의 관문.'},
+{n:3,t:1,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'이번 축제는 지역 경제 활성화 사업의 (  )으로 마련되었다.',c:['일체','일축','일환','일거','일관'],a:3,x:'일환: 서로 관련되는 많은 것 가운데 한 부분. 일축은 단번에 거절함, 일체는 ‘모든 것’.'},
+{n:4,t:1,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'보고서는 팀장님의 (  )를 받은 뒤에 제출해야 한다.',c:['결제','결재','결부','결의','결산'],a:2,x:'결재: 윗사람이 안건을 검토하여 승인함. 결제는 대금을 주고받아 거래를 끝내는 일.'},
+{n:5,t:1,q:'㉠, ㉡에 들어갈 말을 바르게 짝지은 것은?',p:'우리 동아리는 지나친 경쟁은 (㉠)하고, 서로 돕는 분위기를 (㉡)한다.',c:['지양 – 지향','지향 – 지양','지양 – 지양','지향 – 지향','지탄 – 지향'],a:1,x:'지양: 더 높은 단계로 나아가기 위해 하지 않음. 지향: 어떤 목표로 뜻이 쏠림.'},
+{n:6,t:1,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'그 배우의 수상 소감은 지금까지도 사람들 입에 (  )되고 있다.',c:['회자','반추','상정','천명','점철'],a:1,x:'회자(膾炙): 칭찬을 받으며 사람의 입에 자주 오르내림. 반추는 되풀이하여 음미함.'},
+{n:7,t:1,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'회사는 경영난을 (  )하기 위해 신사업에 뛰어들었다.',c:['타계','타개','타성','답보','타산'],a:2,x:'타개: 막히거나 어려운 일을 잘 처리하여 해결의 길을 엶. 타계는 귀인의 죽음.'},
+{n:8,t:2,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'사건 당일 그가 현장 근처 편의점에 들렀다는 영수증은, 그가 범행에 관련되었을 가능성을 보여 주는 (  )이다.',c:['반증','방증','반론','위증','고증'],a:2,x:'방증: 직접 증거는 아니지만 주변 상황으로 간접적으로 증명에 도움을 줌. 반증은 반대되는 근거로 주장이 틀렸음을 증명함.'},
+{n:9,t:2,q:'밑줄 친 말의 쓰임이 바르지 않은 것은?',c:['그는 이번 대회에서 마라톤 세계 기록을 [[경신]]했다.','유효 기간이 끝나기 전에 운전면허를 [[갱신]]했다.','양측은 만료된 계약을 같은 조건으로 [[갱신]]하기로 했다.','올해 수출액이 사상 최고치를 [[갱신]]했다.','폭염으로 서울의 최고 기온이 다시 [[경신]]되었다.'],a:4,x:'기록이나 최고치·최저치를 깨뜨릴 때는 ‘경신’을 쓴다. ‘갱신’은 면허·계약처럼 기간이 끝난 것을 연장하거나 새롭게 할 때 쓴다. 그래서 ‘최고치를 갱신했다’가 틀렸다.'},
+{n:10,t:2,q:'㉠, ㉡에 들어갈 말을 바르게 짝지은 것은?',p:'생산성을 (㉠)하려면 기존 업무 방식을 원점에서 (㉡)해야 한다.',c:['제고 – 재고','재고 – 제고','제고 – 제고','재고 – 재고','쇄신 – 제고'],a:1,x:'제고(提高): 수준을 끌어올림. 재고(再考): 어떤 일이나 문제를 다시 생각함.'},
+{n:11,t:2,q:'㉠, ㉡에 들어갈 말을 바르게 짝지은 것은?',p:'㉠ 자식 때문에 속을 (  ) 부모가 한두 명이 아니다.\n㉡ 그는 아까운 재능을 시골에서 (  ) 있다.',c:['썩이는 – 썩히고','썩히는 – 썩이고','썩이는 – 썩이고','썩히는 – 썩히고','썩이는 – 삭히고'],a:1,x:'썩이다: 걱정이나 근심으로 마음을 몹시 괴롭게 하다(‘속을 썩이다’). 썩히다: 재능이나 물건을 제대로 쓰지 못하고 내버려 두다. 삭히다는 김치·젓갈 따위를 삭게 하다.'},
+{n:12,t:2,q:'㉠, ㉡에 들어갈 말을 바르게 짝지은 것은?',p:'㉠ 이 마을 이름의 (  )는 조선 시대로 거슬러 올라간다.\n㉡ 이번 폭우는 관측 이래 (  )를 찾아볼 수 없을 만큼 강했다.',c:['유래 – 유례','유례 – 유래','유래 – 유래','유례 – 유례','연유 – 유래'],a:1,x:'유래(由來): 사물이나 일이 생겨남. 유례(類例): 같거나 비슷한 예. ‘유례가 없다’가 바른 표현이다.'},
+{n:13,t:2,q:'밑줄 친 말의 쓰임이 바르지 않은 것은?',c:['외부인의 출입을 [[일절]] 금합니다.','그는 전 재산 [[일체]]를 사회에 기부했다.','그는 요즘 술을 [[일체]] 입에 대지 않는다.','그 일에 대해서는 [[일절]] 말하지 않겠다.','출장에 드는 비용 [[일체]]를 회사가 부담한다.'],a:3,x:'‘아주, 전혀’라는 뜻으로 부정이나 금지의 말과 어울릴 때는 ‘일절’을 쓴다. ‘일체’는 ‘모든 것, 전부’를 뜻한다. 그래서 ‘술을 일체 입에 대지 않는다’가 틀렸다.'},
+{n:14,t:2,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'정부는 정책 실패를 (  )하려고 유리한 통계만 골라 발표했다.',c:['호도','호가','회자','반추','제기'],a:1,x:'호도(糊塗): 명확하게 결말을 내지 않고 일시적으로 감추거나 흐지부지 덮어 버림. 호가는 팔거나 사려는 값을 부름.'},
+{n:15,t:3,g:'갈음',q:'㉠, ㉡에 들어갈 말을 바르게 짝지은 것은?',p:'㉠ 이것으로 수상 소감을 (  )하겠습니다.\n㉡ 이번 경기는 우승팀을 (  )하는 결승전이다.',c:['갈음 – 가름','가름 – 갈음','갈음 – 갈음','가름 – 가름','가늠 – 가름'],a:1,x:'갈음: 다른 것으로 바꾸어 대신함. 가름: 승부나 등수 따위를 정함. 가늠은 목표나 기준에 맞는지 헤아림.'},
+{n:16,t:3,q:'밑줄 친 말의 뜻으로 가장 알맞은 것은?',p:'어느 비 오는 저녁, [[묘령]]의 여인이 가게를 찾아왔다.',c:['이름이나 정체를 알 수 없는','스무 살 안팎의','신비로운 분위기를 지닌','나이가 지긋한','처음 보는'],a:2,x:'묘령(妙齡): 스무 살 안팎의 여자 나이. ‘정체를 알 수 없는’ 뜻으로 잘못 쓰는 경우가 많다.'},
+{n:17,t:3,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'그는 한번 한 약속은 꼭 지키는 (  ) 사람이라 모두가 안심하고 일을 맡긴다.',c:['미쁜','미운','메진','미욱한','무람없는'],a:1,x:'미쁘다: 믿음성이 있다. 메지다는 밥이나 떡이 끈기가 적다, 미욱하다는 어리석고 미련하다, 무람없다는 예의를 지키지 않는다.'},
+{n:18,t:3,q:'다음 속담의 빈칸에 들어갈 말로 가장 알맞은 것은?',p:'고슴도치도 제 새끼는 (  )고 한다.',c:['함함하다','곰살궂다','웅숭깊다','오달지다','음습하다'],a:1,x:'함함하다: 털이 보드랍고 반지르르하다. 가시투성이 고슴도치도 제 새끼는 보드랍다고 여긴다는 속담.'},
+{n:19,t:3,q:'밑줄 친 말의 뜻으로 가장 알맞은 것은?',p:'막차를 놓친 우리는 [[하릴없이]] 역 대합실에서 밤을 새웠다.',c:['달리 어찌할 도리가 없이','할 일이 없어 한가하게','아무 목적 없이 빈둥거리며','기꺼운 마음으로','서두르지 않고 느긋하게'],a:1,x:'하릴없다: 달리 어찌할 도리가 없다. ‘할 일 없이’와 헷갈려 ‘한가하게, 빈둥거리며’로 잘못 읽기 쉽다.'},
+{n:20,t:3,q:'빈칸에 들어갈 말로 가장 알맞은 것은?',p:'뜻밖의 칭찬을 듣자 그는 머리를 긁적이며 (  ) 웃었다.',c:['열없이','무람없이','가없이','오달지게','해망쩍게'],a:1,x:'열없다: 좀 겸연쩍고 부끄럽다. 무람없다는 예의 없이 굴다, 가없다는 끝이 없다, 해망쩍다는 영리하지 못하고 아둔하다.'}
+],B:[
+{n:1,t:1,q:'밑줄 친 말과 바꿔 쓸 수 있는 것은?',p:'겨울이 가고 [[시나브로]] 봄기운이 완연해졌다.',c:['갑자기','단번에','모르는 사이에 조금씩','마지못해','기어이'],a:3,x:'시나브로: 모르는 사이에 조금씩 조금씩. ‘갑자기·단번에’와는 반대되는 느낌이다.'},
+{n:2,t:1,q:'다음 상황에 가장 알맞은 말은?',p:'십 년 만에 찾은 고향은 높은 빌딩과 넓은 도로로 바뀌어 옛 모습을 찾을 수 없었다. 그는 낯선 거리를 걸으며 (  )을 느꼈다.',c:['격세지감','고진감래','백년해로','군계일학','촌철살인'],a:1,x:'격세지감(隔世之感): 오래지 않은 동안에 몹시 변하여 다른 세상이 된 것 같은 느낌. 고진감래는 고생 끝에 즐거움이 옴, 군계일학은 여럿 중 뛰어난 사람.'},
+{n:3,t:1,q:'다음 뜻풀이에 해당하는 말은?',p:'나가서 활동하지 않고 집 안에만 틀어박혀 있음.',c:['해후','반추','윤색','전횡','칩거'],a:5,x:'칩거: 나가서 활동하지 않고 집 안에만 틀어박혀 있음. 해후는 뜻밖에 다시 만남, 반추는 되새김, 전횡은 제멋대로 휘두름.'},
+{n:4,t:2,g:'피력',q:'다음 뜻풀이에 해당하는 말은?',p:'생각하는 바를 모두 털어놓고 말함.',c:['비호','피력','빈축','소급','착복'],a:2,x:'피력(披瀝): 생각하는 바를 털어놓고 말함. 비호는 감싸 보호함, 빈축은 비웃고 눈살을 찌푸림, 소급은 과거로 거슬러 올라가 효력을 미침.'},
+{n:5,t:2,q:'밑줄 친 말의 쓰임이 바르지 않은 것은?',c:['어린이의 창의력을 [[계발]]하는 프로그램이 인기를 끌고 있다.','잠재된 소질을 [[계발]]하려면 꾸준한 노력이 필요하다.','그는 퇴근 후에 자기 [[계발]]을 위해 매일 독서를 한다.','시는 낙후된 해안 지역을 관광지로 [[계발]]하기로 했다.','좋은 교육은 학생의 재능을 [[계발]]하도록 이끌어 준다.'],a:4,x:'계발(啓發): 슬기나 재능, 사상을 일깨워 줌. 땅이나 자원을 쓸모 있게 만들 때는 ‘개발(開發)’을 쓴다. 해안 지역을 관광지로 만드는 일은 ‘개발’이 바르다.'},
+{n:6,t:2,g:'피력',q:'밑줄 친 말과 뜻이 비슷한 것은?',p:'그는 회의에서 반대 의견을 [[개진]]했다.',c:['피력','비호','착복','일축','호도'],a:1,x:'개진(開陳): 의견이나 주장을 드러내어 말함. 피력과 뜻이 비슷하다. 비호는 감싸 보호함, 일축은 물리침, 호도는 속여 넘김.'},
+{n:7,t:2,g:'갈음',q:'밑줄 친 말의 쓰임이 바른 것은?',c:['이 강은 두 나라의 경계를 [[갈음]]한다.','그는 모임 참석을 서면 인사로 [[가름]]했다.','상품권으로 선물을 [[가름]]하기로 했다.','인사말은 서면으로 [[갈음]]하겠습니다.','승패를 [[갈음]]하는 마지막 경기가 열렸다.'],a:4,x:'갈음: 다른 것으로 바꾸어 대신함. 가름: 따로따로 나누는 일, 승부를 정하는 일. 대신할 때는 ‘갈음’, 나누거나 정할 때는 ‘가름’을 쓴다.'},
+{n:8,t:2,g:'자가당착',q:'다음 상황을 가리키는 말로 가장 알맞은 것은?',p:'그는 평소 절약이 미덕이라고 강조하면서 정작 고가의 물건을 무분별하게 사들였다. 이처럼 말과 행동이 서로 모순되는 것을 (  )이라 한다.',c:['아전인수','자가당착','감언이설','군계일학','촌철살인'],a:2,x:'자가당착(自家撞着): 같은 사람의 말이나 행동이 앞뒤가 맞지 않고 모순됨. 감언이설은 비위에 맞게 꾀는 달콤한 말.'},
+{n:9,t:2,q:'밑줄 친 부사와 서술어의 호응이 자연스러운 것은?',c:['나는 그의 말을 [[추호도]] 의심한다.','[[좀체]] 비가 그칠 것 같다.','그는 [[좀체]] 고집을 꺾지 않았다.','[[추호]]의 거짓이 있다.','[[좀체]] 그렇게 해야 한다.'],a:3,x:'‘좀체’는 ‘않다·없다’ 같은 부정 서술어와 호응한다. ‘추호도’도 부정과 어울리므로 ‘추호도 의심하지 않는다’가 바르다.'},
+{n:10,t:2,q:'뜻풀이가 바르지 않은 것은?',c:['달포: 한 달이 조금 넘는 기간','갑절: 어떤 수량을 두 번 합한 만큼','객지: 자기 집을 멀리 떠나 임시로 있는 곳','가직하다: 거리가 꽤 멀다','푼푼하다: 모자람이 없이 넉넉하다'],a:4,x:'가직하다: 거리가 조금 가깝다. ‘멀다’는 뜻이 아니다. 푼푼하다는 모자람 없이 넉넉하다는 뜻이다.'},
+{n:11,t:2,q:'관용 표현의 빈칸에 들어갈 말로 가장 알맞은 것은?',p:'철없는 동생의 빈정거림에 (  )가 치밀어 올랐다.',c:['소치','갈피','노파심','부아','진상'],a:4,x:'부아: 노엽거나 분한 마음. ‘부아가 치밀다·나다’로 쓴다. 소치는 어떤 일로 말미암은 탓, 노파심은 지나치게 걱정하는 마음.'},
+{n:12,t:2,g:'파천황',q:'두 단어의 관계가 나머지와 다른 것은?',c:['갑절 – 곱절','미증유 – 파천황','연역적 – 귀납적','되우 – 자못','군계일학 – 발군'],a:3,x:'연역적은 일반 원리에서 개별 사실로 나아가고, 귀납적은 그 반대로 나아간다. ‘연역적 – 귀납적’만 반의 관계이고, 나머지는 뜻이 비슷한 유의 관계이다.'},
+{n:13,t:2,q:'밑줄 친 ‘신장’의 의미가 나머지 넷과 다른 것은?',c:['정부는 인권 [[신장]]을 위한 법안을 마련했다.','우리 반 학생들의 평균 [[신장]]은 165센티미터이다.','올해 수출액이 작년보다 크게 [[신장]]되었다.','이 회사는 해외 시장에서 세력을 [[신장]]하고 있다.','국가 경쟁력 [[신장]]을 위해 투자를 늘렸다.'],a:2,x:'‘평균 신장’은 키를 뜻하는 신장(身長), 나머지는 세력이나 힘이 늘어남을 뜻하는 신장(伸張)이다. 동음이의어는 문맥으로 구별한다.'},
+{n:14,t:3,q:'다음 뜻풀이에 해당하는 말은?',p:'남의 말을 순순히 따르지 않고 일부러 어기대는 행동.',c:['몽니','지청구','헤살','어깃장','이기죽'],a:4,x:'어깃장: 순순히 따르지 않고 일부러 어기대는 행동. 몽니는 심술궂게 욕심을 부림, 지청구는 꾸지람, 헤살은 짓궂게 훼방함, 이기죽은 빈정거리는 모양.'},
+{n:15,t:3,g:'자가당착',q:'㉠, ㉡의 뜻풀이에 해당하는 말을 바르게 짝지은 것은?',p:'㉠ 자기에게만 이롭게 생각하거나 행동함.\n㉡ 이치에 맞지 않는 말을 억지로 끌어 붙여 자기에게 유리하게 함.',c:['견강부회 – 아전인수','아전인수 – 견강부회','자가당착 – 견강부회','아전인수 – 감언이설','견강부회 – 자가당착'],a:2,x:'아전인수(我田引水): 자기 논에 물 대기, 곧 자기에게만 이롭게 생각·행동함. 견강부회(牽強附會): 억지로 끌어다 붙여 자기에게 유리하게 함.'},
+{n:16,t:3,q:'㉠~㉢에 들어갈 말을 순서대로 나열한 것은?',p:'정책이 성공하려면 먼저 현장의 목소리를 (㉠)해야 한다. 경제 논리만 앞세워 주민의 삶의 질을 (㉡)한 채 사업을 밀어붙이면 반발을 부를 뿐이다. 또한 일시적인 여론의 인기에 (㉢)하여 졸속으로 정책을 내놓는 일도 경계해야 한다.',c:['도외시 – 수렴 – 편승','수렴 – 편승 – 도외시','편승 – 수렴 – 도외시','편승 – 도외시 – 수렴','수렴 – 도외시 – 편승'],a:5,x:'수렴(收斂): 여러 의견을 모아 정리함. 도외시(度外視): 상관하지 않고 무시함. 편승(便乘): 남이 타는 것에 함께 올라탐, 곧 흐름을 이용함.'},
+{n:17,t:3,q:'대화의 빈칸에 들어갈 말로 가장 알맞은 것은?',p:'가: 어제 면접은 어땠어? 준비한 대로 말 잘했어?\n나: 예상 못 한 질문이 나오는 바람에 머리가 하얘져서 한동안 (  ) 아무 말도 못 했어.',c:['앵돌아져','어줍어','우두망찰하여','호젓하여','칠칠하여'],a:3,x:'우두망찰: 정신이 얼떨떨하여 어찌할 바를 모르는 모양. 앵돌아지다는 노여워 토라지다, 어줍다는 서투르다, 호젓하다는 후미져 고요하다, 칠칠하다는 깔끔하고 야무지다.'},
+{n:18,t:3,q:'밑줄 친 말의 쓰임이 적절한 것은?',c:['오랜만에 만난 친구를 [[저어하게]] 반겼다.','그는 사람들의 비난을 [[저어하여]] 끝내 입을 다물었다.','그녀는 [[저어하는]] 표정으로 환호성을 질렀다.','합격 소식에 [[저어한]] 마음으로 춤을 추었다.','우리는 [[저어하며]] 큰 소리로 웃고 떠들었다.'],a:2,x:'저어하다: 염려하거나 두려워하다. ‘비난을 저어하다’처럼 부정적 상황에 쓰며, 기쁘고 즐거운 상황에는 어울리지 않는다.'},
+{n:19,t:3,g:'파천황',q:'밑줄 친 말의 뜻으로 가장 알맞은 것은?',p:'그 건축가는 도시 설계 분야에서 [[파천황]]의 시도를 감행해 세상을 놀라게 했다.',c:['하늘을 덮을 만큼 크고 막강한 위세','어리석고 무모하여 앞뒤를 가리지 않음','사실을 부풀려 그럴듯하게 꾸밈','뜻밖에 닥친 큰 재앙','이제까지 아무도 하지 못한 일을 처음으로 해냄'],a:5,x:'파천황(破天荒): 이제까지 아무도 하지 못한 일을 처음으로 해냄. ‘황당’의 어감 때문에 터무니없다는 뜻으로 오해하기 쉽다.'},
+{n:20,t:3,q:'밑줄 친 말의 뜻으로 가장 알맞은 것은?',p:'새벽 하늘에서 달이 서서히 [[이울고]] 있었다.',c:['구름에 가려 보이지 않고','점점 밝고 둥글어지고','점점 기울어 이지러지고','맑고 선명하게 빛나고','빛을 잃고 완전히 사라지고'],a:3,x:'이울다: 꽃이나 잎이 시들다, 또는 달이 점점 이지러지다. ‘새벽달이 이울다’처럼 시적인 표현에 자주 쓰인다.'}
+]};
+
+const LV=[null,
+{sp:'sparrow',name:'시나브로 자라는 아기 참새',idx:'12%',quote:'짹짹! 말은 많은데 단어는 ‘대박’, ‘헐’, ‘레전드’ 세 개로 돌려 쓰는 중',
+ desc:'감정은 풍부한데 그걸 담을 단어 주머니가 아직 작은 타입이에요. 맛있는 걸 먹어도, 영화가 감동적이어도, 친구가 배신해도 리액션은 다 “미쳤다”로 통해요. 그래도 말하는 걸 좋아하는 사람이라 성장 속도는 제일 빨라요.',
+ feat:['결재와 결제는 그냥 ‘결 씨 형제’예요.','긴 글을 보면 일단 세 줄 요약부터 찾아요.','뉴스 기사는 제목과 댓글만 읽고도 다 읽은 느낌이에요.','모르는 단어가 나오면 스크롤을 더 빨리 내려요.','그래도 이모티콘 선택력만큼은 단톡방 최상위권이에요.'],
+ shine:'친구들 사이에서 분위기를 띄울 때. 말의 양으로는 누구에게도 안 져요.',
+ shake:'자기소개서, 공문, 어른들께 보내는 문자. “뭐라고 써야 하지…”에서 30분을 써요.',
+ tip:'참새는 하루에 쌀알 수백 개를 줍는 부지런한 새예요. 하루 한 단어씩만 주워도 내년엔 365개가 돼요.',
+ word:['시나브로','모르는 사이에 조금씩 조금씩']},
+{sp:'squirrel',name:'단어를 갈무리하는 다람쥐',idx:'48%',quote:'볼주머니에 단어는 가득! 그런데 어디에 묻었는지 기억이 안 남',
+ desc:'어디선가 들어 본 단어는 정말 많은 타입이에요. 문제는 꺼내 쓸 때예요. 읽을 땐 다 아는 것 같은데, 막상 내 문장에 넣으려면 손이 멈춰요. ‘아는 단어’와 ‘쓰는 단어’ 사이에 큰 강이 흐르는 중이에요.',
+ feat:['들어 본 단어는 많은데, 막상 쓸 때 지양과 지향 앞에서 3초 멈춰요.','“그거 뭐더라, 그 말 있잖아…”를 하루에 두 번 이상 해요.','시험지를 보면 두 개까지는 금방 지우는데, 마지막 둘 중 하나에서 꼭 틀려요.','메모장에 ‘새로 알게 된 단어’ 목록이 있는데, 다시 열어 본 적은 없어요.','맞춤법 검사기를 돌리면 빨간 줄이 많지는 않지만, 꼭 한두 개는 떠요.'],
+ shine:'객관식 문제. 선지가 있으면 “아, 이거!” 하고 기억이 돌아와요.',
+ shake:'빈칸만 있는 주관식. 분명히 아는 단어인데 철자가 자꾸 흔들려요.',
+ tip:'다람쥐가 까먹고 남긴 도토리는 숲이 돼요. 모아 둔 단어를 하나씩 꺼내 문장에 심어 보세요.',
+ word:['갈무리','물건을 잘 정리하여 간수함']},
+{sp:'meerkat',name:'문맥을 염탐하는 미어캣',idx:'68%',quote:'모르는 단어가 나와도 앞뒤 문장을 두리번거리며 기어코 뜻을 알아냄',
+ desc:'사전보다 눈치가 빠른 타입이에요. 단어 하나를 몰라도 문장 전체의 분위기로 뜻을 잡아내요. 덕분에 읽기는 막힘없는데, ‘정확히 무슨 뜻이야?’라는 질문에는 살짝 동공이 흔들려요.',
+ feat:['눈치로 푸는 문제는 거의 다 맞혀요.','다만 ‘묘령의 여인’은 지금도 미스터리한 여자라고 믿고 있어요.','책을 읽다 모르는 단어가 나와도 사전을 안 찾고 그냥 넘어가요. 대충 알 것 같아서요.','“그거 다른 뜻이에요”라는 말을 들으면, 몇 년간 틀리게 썼다는 사실에 큰 충격을 받아요.','상대가 어려운 말을 쓰면 고개는 끄덕이지만, 돌아서서 몇 개는 검색해 봐요.'],
+ shine:'긴 지문 독해. 낯선 단어가 섞여 있어도 글의 흐름을 놓치지 않아요.',
+ shake:'두 단어의 차이를 설명해 달라는 질문. 느낌은 아는데 말로는 설명이 안 돼요.',
+ tip:'맥락을 읽는 힘은 이미 충분해요. 이제 ‘아마 이 뜻’을 ‘확실히 이 뜻’으로 바꾸기만 하면 돼요.',
+ word:['염탐','몰래 남의 사정을 살피고 조사함']},
+{sp:'owl',name:'책 더미를 톺아보는 부엉이',idx:'120%',quote:'남들 다 잘 때 사전 펼쳐 보는 사람, 여기 있음',
+ desc:'단어의 정확한 뜻이 궁금하면 그냥 넘어가지 못하는 타입이에요. 비슷한 말들의 미묘한 차이까지 알고 있고, 상황에 딱 맞는 단어를 골라 쓰는 걸 즐겨요. 주변에서 ‘이 단어 맞아?’를 제일 많이 받는 사람이에요.',
+ feat:['친구가 ‘일체 금지’라고 쓰면 조용히 ‘일절’로 고쳐 주고 싶어요. 속으로만요.','단톡방 맞춤법 검사기 역할로 은근히 피곤해요.','간판과 메뉴판의 틀린 맞춤법이 자동으로 눈에 들어와요. 보고 싶어서 보는 게 아니에요.','글을 쓸 때 딱 맞는 단어가 떠오를 때까지 커서를 깜빡이며 기다려요.','사전 앱에 ‘내 단어장’이 있고, 실제로 가끔 열어 봐요.','드라마 자막의 오타를 발견하면 몰입이 깨져요.'],
+ shine:'보고서, 발표문, 축사처럼 단어 하나가 글의 품격을 좌우하는 글. 초안을 맡기면 어휘가 한 단계 올라가요.',
+ shake:'예스러운 고유어. 한자어는 자신 있는데, 할머니가 쓰시던 순우리말 앞에서는 가끔 고개를 갸우뚱해요.',
+ tip:'밤새 책장을 넘기는 당신 덕분에 주변의 글이 조금씩 바르게 자라고 있어요. 지적은 부드럽게만 해 주세요.',
+ word:['톺아보다','샅샅이 더듬어 뒤지면서 살피다']},
+{sp:'whale',name:'웅숭깊은 바다의 혹등고래',idx:'999%',quote:'당신의 어휘 바다는 수심 측정 불가',
+ desc:'읽고 쓰고 말하는 모든 자리에서 단어가 자연스럽게 헤엄쳐 나오는 타입이에요. 어려운 말을 아는 것을 넘어, 언제 쉽게 말해야 하는지도 알아요. 고래의 노래가 멀리까지 퍼지듯, 당신의 문장은 읽는 사람 마음에 오래 남아요.',
+ feat:['‘하릴없이’를 하릴없이 정확하게 써요.','축사 끝을 “이것으로 갈음합니다”로 맺을 줄 아는 사람이에요.','주의: 대화 중에 ‘톺아보다’를 쓰면 상대가 검색창을 열 수 있어요.','단어 하나를 두고 친구와 10분째 토론한 경험이 있어요. 그리고 그게 재밌었어요.','어려운 말을 쉬운 말로 풀어 주는 것도 잘해서, 설명충 친구들의 요청이 끊이지 않아요.','포장지의 상품 설명까지 읽으며 문장을 감상해요.'],
+ shine:'말 한마디가 분위기를 바꾸는 자리. 위로의 말, 사과의 말, 설득의 말을 고를 때 가장 돋보여요.',
+ shake:'유행어와 줄임말이 쏟아지는 단톡방. 단어는 다 아는데 그게 무슨 뜻인지는 가끔 물어봐요.',
+ tip:'깊은 바다에도 새로 흘러들어오는 물이 있어요. 새로 생긴 말도 가끔은 너그럽게 받아 주세요.',
+ word:['웅숭깊다','생각이나 뜻이 크고 넉넉하다']}];
+const PAIR=[[1,3,'찰떡 짝꿍','둘 다 수다스럽고 눈치가 빨라요. 대화가 끊일 틈이 없어요.'],[2,4,'찰떡 짝꿍','모으는 자와 정리하는 자. 다람쥐가 물어 온 단어를 부엉이가 분류해 줘요.'],[1,5,'환장의 짝꿍','참새는 “아 그러니까 뭔 말이냐고”, 고래는 “그게 무슨 뜻이냐면…”. 대화가 끝나지 않아요.'],[3,4,'환장의 짝꿍','눈치로 넘어가려는 미어캣을 부엉이가 꼭 붙잡고 정확한 뜻을 알려 줘요.']];
+
+const SPR={"sparrow": {"pal": {"k": "#2b2118", "d": "#6b4423", "b": "#a8743f", "c": "#f2e6cc", "w": "#ffffff", "o": "#e8a33d", "e": "#111111", "s": "#d9c2a0"}, "g": "................\n................\n.....kkkkk......\n....kdddddkk....\n...kdddddddbk...\n...kwekkdddbbk..\n.okkwwwwkdbbbbk.\nooookwwwwbbdbdbk\n.okkkkccbbdbdbbk\n...kcccccbbbbbbk\n...kccccccbbbbk.\n....kcccccbbbkkk\n.....kkcccckkddk\n.......kkkkk.kk.\n........o.o.....\n.......oo.oo...."}, "squirrel": {"pal": {"k": "#2b1a10", "o": "#d9822b", "r": "#b5651d", "c": "#f5dcb0", "e": "#111111", "n": "#8a5a2b", "g": "#5c3a1a"}, "g": ".........kkkk...\n..k.k...koooork.\n.kokok.kooookrrk\n.koooookoookkork\nkoeooookoook.krk\nkoooooc kook.kok\n.kccccckok...kok\n..kcckookk..kook\n..kcngnckkkkoook\n..kcnnncooooook.\n..kccccoooookk..\n..kcccccookk....\n...kccccck......\n...kokkkok......\n..kook.kook.....\n..kkk...kkk....."}, "meerkat": {"pal": {"k": "#2b2010", "t": "#c9a46a", "d": "#6b4c28", "l": "#efdcb2", "e": "#111111", "n": "#3a2a18"}, "g": "....kkkkkkkk....\n....kttttttk....\n....kdettedk....\n....kddttddk....\n....kttnnttk....\n.....kttttk.....\n......kttk......\n.....kllllk.....\n....kllllllk....\n....kttllttk....\n....kkllllkk....\n.....kllllk.....\n.....kllllk.....\n....kllllllkk...\n....kttkkttktk..\n....kkkk.kkkkk.."}, "owl": {"pal": {"k": "#2a1d14", "b": "#8a5a35", "d": "#5e3b22", "l": "#e7cfa3", "y": "#f2c230", "e": "#111111", "o": "#e08a2b", "r": "#c0392b", "u": "#2f5f8a", "g": "#3e8e5a"}, "g": "..kk........kk..\n..kbk......kbk..\n..kbbkkkkkkbbk..\n..kbbbbbbbbbbk..\n.kbbkkkbbkkkbbk.\n.kbkyyykkyyykbk.\n.kbkyeykkyeykbk.\n.kbbkkkookkkbbk.\n.kbbbbboobbbbbk.\n.kbllllbblllbbk.\n.kblldllldllbbk.\n.kbllllllllllbk.\n.kkkkkkkkkkkkkk.\n.krrrrrrrrrrrrk.\n.kuuuuuuuuuuuuk.\n.kggggggggggggk."}, "whale": {"pal": {"k": "#14233a", "u": "#3d6fa8", "d": "#2a4f7c", "l": "#d5e5f2", "e": "#ffffff", "w": "#8fd3ff", "x": "#111111"}, "g": ".....w.w.w......\n......www.......\n.......w........\n....kkkkkkk.....\n..kkuuuuuuukk...\n.kuuuuuuuuuuuk.k\nkuuexuuuuuuuuukk\nkuuxxuuuuuuuuuuk\nkuuuuuuuuuuuuuuk\nkllllluuuuuuukk.\n.kllllllluuuuk..\n..kllllllluukk..\n...kkkllllkk....\n......kkkk......\n................\n................"}};
+
+// ── 어휘력 진단 게임 ──
+const GW={1:1,2:2,3:3}, GT={1:'하',2:'중',3:'상'};
+const GKEY='ilryeok.quiz.v1';
+let G=null;
+function gLoad(){try{return JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){return {}}}
+function gSave(o){try{localStorage.setItem(GKEY,JSON.stringify(o))}catch(e){}}
+function gShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function gMark(t){return esc(t).replace(/\[\[(.+?)\]\]/g,'<u>$1</u>').replace(/\(\s*\)/g,'<span class="gb"></span>').replace(/\n/g,'<br>')}
+function gSprite(name,px){
+  const s=SPR[name],rows=s.g.trim().split('\n');let r='';
+  rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{if(ch!=='.'&&ch!==' ')r+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+s.pal[ch]+'"/>'})});
+  return '<svg class="gs" viewBox="0 0 16 16" width="'+px+'" height="'+px+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>';
+}
+// 빠른 진단: 하·중·상 2문제씩, 두 문제지(A·B)를 합친 문항 풀에서 무작위. 답이 새는 묶음(g)은 한 판에 하나만.
+function gPickQuick(){
+  const pool=[];['A','B'].forEach(s=>QZ[s].forEach(q=>pool.push(Object.assign({set:s},q))));
+  const used=new Set(),out=[];
+  [1,2,3].forEach(t=>{let k=0;for(const q of gShuffle(pool.filter(q=>q.t===t))){if(k===2)break;if(q.g&&used.has(q.g))continue;if(q.g)used.add(q.g);out.push(q);k++}});
+  return out;
+}
+function gPrep(q){ // 선택지 순서를 섞는다(원문 A세트는 정답이 ①에 몰려 있음)
+  const order=gShuffle([0,1,2,3,4]);
+  return Object.assign({},q,{c:order.map(i=>q.c[i]),a:order.indexOf(q.a-1)});
+}
+function gStart(mode){
+  const st=gLoad();let qs,set='';
+  if(mode==='quick')qs=gPickQuick();
+  else{set=st.nextSet||'A';qs=QZ[set].map(q=>Object.assign({set},q));st.nextSet=set==='A'?'B':'A';gSave(st)}
+  G={mode,set,qs:qs.map(gPrep),i:0,ans:[],score:0,combo:0,locked:false};
+  gShow('play');gRenderQ();
+}
+function gShow(w){['intro','play','result'].forEach(k=>$('gm-'+k).hidden=k!==w);$('v-game').scrollTop=0;scrollTo(0,0)}
+function gRenderQ(){
+  const q=G.qs[G.i],n=G.qs.length,quick=G.mode==='quick';
+  let bar='';for(let k=0;k<n;k++)bar+='<i class="'+(k<G.i?'d':k===G.i?'c':'')+'"></i>';
+  let h='<div class="g-hud"><span>Q '+String(G.i+1).padStart(2,'0')+'/'+String(n).padStart(2,'0')+'</span><span class="g-lv">'+'★'.repeat(q.t)+'☆'.repeat(3-q.t)+' '+GT[q.t]+'</span>'+(quick?'<span>SCORE '+String(G.score).padStart(4,'0')+'</span>':'<span>정밀 '+G.set+'</span>')+'</div>';
+  h+='<div class="g-bar">'+bar+'</div>';
+  h+='<div class="g-q">'+esc(q.q)+'</div>';
+  if(q.p)h+='<div class="g-p">'+gMark(q.p)+'</div>';
+  h+='<div class="g-c">'+q.c.map((c,k)=>'<button data-k="'+k+'"'+(G.ans[G.i]===k?' class="sel"':'')+'><b>'+(k+1)+'</b><span>'+gMark(c)+'</span></button>').join('')+'</div>';
+  h+='<div class="g-fb" id="g-fb"></div>';
+  if(!quick)h+='<div class="g-nav"><button id="g-prev"'+(G.i?'':' disabled')+'>◀ 이전</button><span>답을 고르면 바로 넘어가요</span></div>';
+  $('gm-play').innerHTML=h;G.locked=false;
+  $('gm-play').querySelectorAll('.g-c button').forEach(b=>b.onclick=()=>gPick(Number(b.dataset.k)));
+  if(!quick)$('g-prev').onclick=()=>{if(G.i){G.i--;gRenderQ()}};
+}
+function gPick(k){
+  if(G.locked)return;G.locked=true;
+  const q=G.qs[G.i],ok=k===q.a;G.ans[G.i]=k;
+  const bs=$('gm-play').querySelectorAll('.g-c button');
+  if(G.mode==='quick'){
+    bs[q.a].classList.add('ok');if(!ok)bs[k].classList.add('ng');
+    if(ok){G.combo++;G.score+=GW[q.t]*100+(G.combo>1?50:0)}else G.combo=0;
+    const last=G.i===G.qs.length-1;
+    $('g-fb').innerHTML='<div class="g-stamp '+(ok?'ok':'ng')+'">'+(ok?(G.combo>1?'COMBO x'+G.combo+'!':'정답!'):'땡!')+'</div><p>'+esc(q.x)+'</p><button class="g-next" id="g-next">'+(last?'결과 보기 ▶':'다음 문제 ▶')+'</button>';
+    $('g-next').onclick=()=>{if(last)gFinish();else{G.i++;gRenderQ()}};
+    $('g-next').focus({preventScroll:true});$('g-fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }else{
+    bs.forEach(b=>b.classList.remove('sel'));bs[k].classList.add('sel');
+    setTimeout(()=>{if(G.i===G.qs.length-1)gFinish();else{G.i++;gRenderQ()}},180);
+  }
+}
+// 채점 루브릭: 하1·중2·상3점 → 백분율. 5단계는 상 문항 80% 이상도 맞혀야 함.
+function gGrade(){
+  let pts=0,max=0;const by={1:[0,0],2:[0,0],3:[0,0]};
+  G.qs.forEach((q,i)=>{const ok=G.ans[i]===q.a;max+=GW[q.t];by[q.t][1]++;if(ok){pts+=GW[q.t];by[q.t][0]++}});
+  const pct=Math.round(pts/max*100),hi=by[3][1]?by[3][0]/by[3][1]:0;
+  let lv=pct>=90?(hi>=0.8?5:4):pct>=70?4:pct>=50?3:pct>=30?2:1;
+  return {pts,max,pct,by,lv,correct:by[1][0]+by[2][0]+by[3][0],n:G.qs.length};
+}
+function gFinish(){
+  const r=gGrade(),L=LV[r.lv];
+  const st=gLoad();st[G.mode]={lv:r.lv,c:r.correct,n:r.n,d:ymd(new Date())};gSave(st);
+  gShow('result');
+  $('gm-result').innerHTML='<div class="g-drum">당신의 어휘력 수준은<span class="g-dots"><i>.</i><i>.</i><i>.</i></span></div>';
+  setTimeout(()=>gResult(r,L),1300);
+}
+function gResult(r,L){
+  const pairs=PAIR.filter(p=>p[0]===r.lv||p[1]===r.lv).map(p=>{const o=p[0]===r.lv?p[1]:p[0];return '<li><b>'+p[2]+'</b> '+esc(LV[o].name.split(' ').pop())+' · '+esc(p[3])+'</li>'}).join('');
+  const wrong=G.qs.map((q,i)=>({q,i})).filter(o=>G.ans[o.i]!==o.q.a);
+  let h='<div class="g-res">';
+  h+='<div class="g-ask">당신의 어휘력 수준은?</div>';
+  h+='<div class="g-hero">'+gSprite(L.sp,128)+'</div>';
+  h+='<div class="g-stage">LV.'+r.lv+'</div><div class="g-name">'+esc(L.name)+'</div>';
+  h+='<div class="g-idx">어휘력 지수 <b>'+L.idx+'</b></div>';
+  h+='<div class="g-score">정답 <b>'+r.correct+'</b> / '+r.n+'<small>하 '+r.by[1][0]+'/'+r.by[1][1]+' · 중 '+r.by[2][0]+'/'+r.by[2][1]+' · 상 '+r.by[3][0]+'/'+r.by[3][1]+'</small></div>';
+  h+='<blockquote>“'+esc(L.quote)+'”</blockquote><p>'+esc(L.desc)+'</p>';
+  h+='<h4>▶ 이런 특징이 있어요</h4><ul>'+L.feat.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>';
+  h+='<h4>▶ 이럴 때 빛나요</h4><p>'+esc(L.shine)+'</p><h4>▶ 이럴 때 흔들려요</h4><p>'+esc(L.shake)+'</p>';
+  h+='<div class="g-tip"><b>☆ 한마디</b> '+esc(L.tip)+'</div>';
+  h+='<div class="g-word"><b>'+esc(L.word[0])+'</b> '+esc(L.word[1])+'</div>';
+  if(pairs)h+='<h4>▶ 짝꿍 궁합</h4><ul class="g-pair">'+pairs+'</ul>';
+  h+='<div class="g-btns"><button class="g-next" id="g-again">다시 하기</button><button class="g-sub" id="g-share">결과 공유</button><button class="g-sub" id="g-home">처음으로</button></div>';
+  if(wrong.length){
+    h+='<details class="g-wrong"><summary>오답 노트 ('+wrong.length+'문제)</summary>'+wrong.map(o=>{const q=o.q,my=G.ans[o.i];return '<div class="g-w"><div class="g-wq">'+esc(q.q)+'</div>'+(q.p?'<div class="g-p">'+gMark(q.p)+'</div>':'')+'<div class="g-wa">정답 <b>'+gMark(q.c[q.a])+'</b>'+(my!=null?'<br>내 답 <s>'+gMark(q.c[my])+'</s>':'')+'</div><p>'+esc(q.x)+'</p></div>'}).join('')+'</details>';
+  }else h+='<p class="g-perfect">PERFECT! 틀린 문제가 없어요.</p>';
+  h+='</div>';
+  $('gm-result').innerHTML=h;
+  const mode=G.mode;
+  $('g-again').onclick=()=>gStart(mode);
+  $('g-home').onclick=gIntro;
+  $('g-share').onclick=async()=>{const t='차곡차곡 어휘력 진단 결과: LV.'+r.lv+' '+L.name+' (정답 '+r.correct+'/'+r.n+')\n'+location.href.split('#')[0].split('?')[0];
+    try{if(navigator.share)await navigator.share({title:'차곡차곡 어휘력 진단',text:t});else{await navigator.clipboard.writeText(t);toast('복사했습니다')}}catch(e){}};
+}
+function gIntro(){
+  const st=gLoad(),rec=k=>st[k]?'LV.'+st[k].lv+' '+LV[st[k].lv].name.split(' ').pop()+' ('+st[k].c+'/'+st[k].n+')':'';
+  $('gm-march').innerHTML=['sparrow','squirrel','meerkat','owl','whale'].map((s,i)=>'<span style="animation-delay:'+(i*.15)+'s">'+gSprite(s,44)+'</span>').join('');
+  $('gm-rq').textContent=rec('quick');$('gm-rf').textContent=rec('full');
+  gShow('intro');G=null;
+}
+$('gm-quick').onclick=()=>gStart('quick');
+$('gm-full').onclick=()=>gStart('full');
+document.addEventListener('keydown',e=>{
+  if(!$('v-game').classList.contains('on')||!G||$('gm-play').hidden)return;
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=Number(e.key);if(k>=1&&k<=5){gPick(k-1);e.preventDefault()}
+  else if(e.key==='Enter'&&$('g-next')){$('g-next').click();e.preventDefault()}
+});
 
 // ── 연속 기록: 하루 처음 열 때 한 번 팝업 (기기 안에만 저장) ──
 const NATIVE=['','하루','이틀','사흘','나흘','닷새','엿새','이레','여드레','아흐레','열흘','열하루','열이틀','열사흘','열나흘','보름','열엿새','열이레','열여드레','열아흐레','스무날'];
