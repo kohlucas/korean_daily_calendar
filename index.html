@@ -52,6 +52,17 @@ nav.bar button.on{color:var(--ink)}
 nav.bar button#like.on{color:var(--red)}
 nav.bar button:active{transform:scale(.92)}
 /* 스크랩 면 */
+.gm{margin:18px 20px 24px;background:#faf8f3;border:1.5px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:28px 22px 22px;text-align:center}
+.gm-ic{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#faf8f3}
+.gm-ic svg{width:38px;height:38px}
+.gm-t{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.gm-p{margin:10px 0 18px;color:var(--mute);line-height:1.6}
+.gm-i{display:grid;gap:0;margin:0 0 22px;border-top:1px solid var(--ink)}
+.gm-i div{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #d9d5cc}
+.gm-i dt{color:var(--mute)}.gm-i dd{margin:0;font-weight:700}
+.gm-go{width:100%;height:52px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700}
+.gm-go:disabled{background:#bdbcb8;color:#f3f1ec}
+.gm-s{margin:12px 0 0;font-size:14px;color:var(--mute)}
 .sh{display:flex;align-items:center;gap:10px;padding:10px 20px 0}
 .sh button{background:none;border:0;font:inherit;font-size:22px;width:36px;height:36px}
 .sh h2{font-size:20px}
@@ -183,6 +194,7 @@ header .t .sub{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:0
     <button id="prev" class="on" aria-label="이전 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="like" aria-label="스크랩"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2 0 3.5 1 5.4 3 1.9-2 3.4-3 5.4-3 3.600 0 5.700 3.800 4.200 7.200C19.500 16.400 12 21 12 21z"/></svg></button>
     <button id="list" class="on" aria-label="스크랩 목록"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4zm0 4.500h16v2H4zM4 13h16v2H4zm0 4.500h16v2H4z"/></svg></button>
+    <button id="game" class="on" aria-label="어휘력 진단 게임"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.4 16H9.6l-2.1 2.3A2.6 2.6 0 0 1 3 17.1l-.9-4.6A5 5 0 0 1 7 6.5zM6.6 9.4v1.7H4.9v1.8h1.7v1.7h1.8v-1.7h1.7v-1.8H8.4V9.4zM15.6 10.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0zM17.9 13.4a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0z"/></svg></button>
     <button id="share" class="on" aria-label="공유"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4l8 7-8 7v-4.200C8.500 13.800 5 15.500 2 20c.8-6.200 4.300-10.500 12-11z"/></svg></button>
     <button id="next" class="on" aria-label="다음 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </nav>
@@ -196,6 +208,19 @@ header .t .sub{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:0
   <div class="sh"><button id="back3" aria-label="뒤로">←</button><h2>전체 낱말 <span style="color:var(--mute);font-size:15px">365개</span></h2></div>
   <div class="am" id="am"></div>
   <div id="all"></div>
+</section>
+<section class="view" id="v-game">
+  <div class="sh"><button id="back4" aria-label="뒤로">←</button><h2>어휘력 진단</h2></div>
+  <div class="gm" id="gm-intro">
+    <div class="gm-ic"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.4 16H9.6l-2.1 2.3A2.6 2.6 0 0 1 3 17.1l-.9-4.6A5 5 0 0 1 7 6.5zM6.6 9.4v1.7H4.9v1.8h1.7v1.7h1.8v-1.7h1.7v-1.8H8.4V9.4zM15.6 10.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0zM17.9 13.4a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0z"/></svg></div>
+    <div class="gm-t">낱말 실력 진단 게임</div>
+    <p class="gm-p">문제를 풀면서 지금 내 어휘력이<br>어느 정도인지 확인해 보세요.</p>
+    <dl class="gm-i"><div><dt>문항</dt><dd id="gm-n">준비 중</dd></div><div><dt>방식</dt><dd>한 문제씩 풀기</dd></div><div><dt>결과</dt><dd>내 어휘력 단계</dd></div></dl>
+    <button class="gm-go" id="gm-start" disabled>시작하기</button>
+    <p class="gm-s" id="gm-msg">문항을 준비하고 있어요. 곧 열려요!</p>
+  </div>
+  <div class="gm" id="gm-play" hidden></div>
+  <div class="gm" id="gm-result" hidden></div>
 </section>
 <section class="view" id="v-more">
   <div class="sh"><button id="back2" aria-label="뒤로">←</button><h2>더보기</h2></div>
@@ -316,9 +341,9 @@ function renderScrap(){
     expanded=false;show('day');renderDay();
   });
 }
-function show(v){$('v-day').classList.toggle('on',v==='day');$('v-scrap').classList.toggle('on',v==='scrap');$('v-more').classList.toggle('on',v==='more');$('v-all').classList.toggle('on',v==='all');$('more-btn').style.visibility=v==='day'?'visible':'hidden';$('cal-btn').style.visibility=v==='day'?'visible':'hidden';if(v==='scrap')renderScrap();else if(v==='all')renderAll();else renderDay();if(v!=='all')scrollTo(0,0)}
+function show(v){$('v-day').classList.toggle('on',v==='day');$('v-scrap').classList.toggle('on',v==='scrap');$('v-more').classList.toggle('on',v==='more');$('v-all').classList.toggle('on',v==='all');$('v-game').classList.toggle('on',v==='game');$('more-btn').style.visibility=v==='day'?'visible':'hidden';$('cal-btn').style.visibility=v==='day'?'visible':'hidden';if(v==='scrap')renderScrap();else if(v==='all')renderAll();else renderDay();if(v!=='all')scrollTo(0,0)}
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('like').onclick=toggleLike;$('list').onclick=()=>show('scrap');$('back').onclick=()=>show('day');$('back2').onclick=()=>show('day');$('back3').onclick=()=>show('day');$('more-btn').onclick=()=>show('more');
+$('like').onclick=toggleLike;$('list').onclick=()=>show('scrap');$('back').onclick=()=>show('day');$('back2').onclick=()=>show('day');$('back3').onclick=()=>show('day');$('game').onclick=()=>show('game');$('back4').onclick=()=>show('day');$('more-btn').onclick=()=>show('more');
 $('today').onclick=()=>{cur=new Date(realToday);expanded=false;renderDay()};
 $('share').onclick=async()=>{
   const w=CAL[keyOf(cur)];const t='오늘의 낱말 「'+w.word+'」 — '+w.senses[0].def;
@@ -384,6 +409,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}
   else if(e.key==='ArrowRight'){go(1);e.preventDefault()}
 });
+
+// ── 어휘력 진단 게임: 문항(QUIZ)이 들어오면 시작 버튼이 열림 ──
+const QUIZ=[];
+(function(){if(QUIZ.length){$('gm-n').textContent=QUIZ.length+'문항';$('gm-start').disabled=false;$('gm-msg').textContent=''}})();
 
 // ── 연속 기록: 하루 처음 열 때 한 번 팝업 (기기 안에만 저장) ──
 const NATIVE=['','하루','이틀','사흘','나흘','닷새','엿새','이레','여드레','아흐레','열흘','열하루','열이틀','열사흘','열나흘','보름','열엿새','열이레','열여드레','열아흐레','스무날'];
