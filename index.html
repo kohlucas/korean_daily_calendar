@@ -45,8 +45,9 @@ header button.today[hidden]{visibility:hidden;display:block}
 .foot a{color:var(--ink);text-decoration:none}
 .foot .r{text-align:right;color:var(--mute);font-weight:600}
 .spacer{flex:1;min-height:12px}
-nav.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 26px 14px}
-nav.bar button{background:none;border:0;width:44px;height:44px;display:grid;place-items:center;color:#bdbcb8}
+nav.bar{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px 12px}
+nav.bar button{background:none;border:0;flex:1;min-width:0;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:4px 0 0;color:#bdbcb8;font:inherit}
+nav.bar button span{font-size:11px;font-weight:600;line-height:1;white-space:nowrap;letter-spacing:-.02em}
 nav.bar button svg{width:26px;height:26px}
 nav.bar button.on{color:var(--ink)}
 nav.bar button#like.on{color:var(--red)}
@@ -259,12 +260,12 @@ header .t .sub{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:0
   <div class="views" id="views" hidden></div>
   <div class="spacer"></div>
   <nav class="bar">
-    <button id="prev" class="on" aria-label="이전 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button id="like" aria-label="스크랩"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2 0 3.5 1 5.4 3 1.9-2 3.4-3 5.4-3 3.600 0 5.700 3.800 4.200 7.200C19.500 16.400 12 21 12 21z"/></svg></button>
-    <button id="list" class="on" aria-label="스크랩 목록"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4zm0 4.500h16v2H4zM4 13h16v2H4zm0 4.500h16v2H4z"/></svg></button>
-    <button id="game" class="on" aria-label="어휘력 진단 게임"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.4 16H9.6l-2.1 2.3A2.6 2.6 0 0 1 3 17.1l-.9-4.6A5 5 0 0 1 7 6.5zM6.6 9.4v1.7H4.9v1.8h1.7v1.7h1.8v-1.7h1.7v-1.8H8.4V9.4zM15.6 10.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0zM17.9 13.4a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0z"/></svg></button>
-    <button id="share" class="on" aria-label="공유"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4l8 7-8 7v-4.200C8.500 13.800 5 15.500 2 20c.8-6.200 4.300-10.500 12-11z"/></svg></button>
-    <button id="next" class="on" aria-label="다음 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="prev" class="on" aria-label="이전 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>이전 날</span></button>
+    <button id="like" aria-label="스크랩"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2 0 3.5 1 5.4 3 1.9-2 3.4-3 5.4-3 3.600 0 5.700 3.800 4.200 7.200C19.500 16.400 12 21 12 21z"/></svg><span>스크랩</span></button>
+    <button id="list" class="on" aria-label="스크랩 목록"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4zm0 4.500h16v2H4zM4 13h16v2H4zm0 4.500h16v2H4z"/></svg><span>스크랩함</span></button>
+    <button id="game" class="on" aria-label="어휘력 진단 게임"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7 6.5h10a5 5 0 0 1 4.9 6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.4 16H9.6l-2.1 2.3A2.6 2.6 0 0 1 3 17.1l-.9-4.6A5 5 0 0 1 7 6.5zM6.6 9.4v1.7H4.9v1.8h1.7v1.7h1.8v-1.7h1.7v-1.8H8.4V9.4zM15.6 10.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0zM17.9 13.4a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0z"/></svg><span>진단 게임</span></button>
+    <button id="share" class="on" aria-label="공유"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4l8 7-8 7v-4.200C8.500 13.800 5 15.500 2 20c.8-6.200 4.300-10.500 12-11z"/></svg><span>공유</span></button>
+    <button id="next" class="on" aria-label="다음 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span>다음 날</span></button>
   </nav>
 </section>
 
