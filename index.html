@@ -376,7 +376,9 @@ function renderDay(){
   const LIM=3, shown=expanded?ss:ss.slice(0,LIM);
   let h='<div class="row w">'+esc(w.word)+'</div>';
   const hjs=[...new Set(ss.map(s=>s.hj).filter(Boolean))];
-  const pos=(ss.find(s=>s.pos&&s.pos!=='품사 없음')||{}).pos||'';
+  const posL=[...new Set(ss.map(s=>s.pos).filter(p=>p&&p!=='품사 없음'))];
+  // ‘-적’ 낱말처럼 한 표제어가 명사·관형사를 함께 가지면 둘 다 표시
+  const pos=(posL.length===2&&posL.includes('명사')&&posL.includes('관형사'))?'명사·관형사':(posL[0]||'');
   const meta=[hjs.length===1?hjs[0]:(hjs.length>1?'동형어 여러 개':w.hanja),pos].filter(Boolean).join(' · ');
   h+='<div class="row h">'+(meta?esc(meta):'&nbsp;')+'</div>';
   const multiHj=new Set(ss.map(s=>s.hj).filter(Boolean)).size>1;
